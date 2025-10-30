@@ -1,29 +1,13 @@
-const search = document.querySelector("#search");
-const submit = document.querySelector("#submit");
-const clear = document.querySelector("clear");
-const form = document.querySelector("form");
-const imageWrapper = document.querySelector(".imageWrapper");
-
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const value = search.value.trim();
-  console.log("Sub Çalıştı ve Search: ", value);
-  fetch(`https://api.unsplash.com/search/photos?query=${value}`, {
-    method: "GET",
-    headers: {
-      Authorization: "Client-ID 3tu1ayweenEiC1IClyxpEAYCi3LgagupRQpn1F5jeK0",
-    },
-  })
-    .then((res) => res.json())
-    .then((data) =>
-      data.results.forEach((e) => {
-        addImagetoUI(e.urls.small);
-      })
-    );
-});
-function addImagetoUI(url) {
-  console.log(`Eklenen URL = ${url}`);
-  const img = document.createElement("img");
-  img.setAttribute("src", url);
-  imageWrapper.appendChild(img);
+class Currency {
+  constructor() {
+    this.url =
+      "https://api.freecurrencyapi.com/v1/latest?apikey=fca_live_PVwZoQsrCWcWrFnS3UPi1nhf4V9RK9eTT0znvI3a&";
+  }
+  async exchange(amount, firstCurrency, secondCurrency, resultInput) {
+    const response = await fetch(`${this.url}base_currency=${firstCurrency}`);
+    const data = await response.json();
+    const result = amount * data.data[secondCurrency];
+    resultInput.value = result.toFixed(2);
+    console.log(result);
+  }
 }
