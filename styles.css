@@ -1,0 +1,20 @@
+.formWrapper {
+  width: fit-content;
+  margin: 0 auto;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#search {
+  padding: 5px;
+}
+.buttonWrapper {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+button {
+  width: 100px;
+}
