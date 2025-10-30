@@ -7,7 +7,7 @@ class Currency {
     const response = await fetch(`${this.url}base_currency=${firstCurrency}`);
     const data = await response.json();
     const result = amount * data.data[secondCurrency];
-    resultInput.value = result.toFixed(2);
     console.log(result);
+    return result;
   }
 }
